@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07130e">
+<title>Christmas Magic 2027</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Cairo:wght@400;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:#07130e;
+  color:white;
+  font-family:'Cairo',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse at 50% 45%,#183c2c 0%,transparent 65%),
+    #07130e;
+  z-index:-2;
+}
+
+header{
+  height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7%;
+  border-bottom:1px solid #ffffff18;
+}
+
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  color:#eacb83;
+  font-size:25px;
+  letter-spacing:2px;
+}
+
+.year{
+  color:#d5bd83;
+  letter-spacing:3px;
+  font-size:12px;
+}
+
+main{
+  min-height:calc(100vh - 75px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:35px 15px;
+}
+
+.screen{
+  width:100%;
+  max-width:500px;
+  text-align:center;
+  animation:enter 1s ease;
+}
+
+@keyframes enter{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.kicker{
+  color:#d8b96c;
+  letter-spacing:4px;
+  font-size:11px;
+}
+
+h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(40px,10vw,59px);
+  color:#f1d69a;
+  margin:8px 0;
+  text-shadow:0 0 25px #e6bd6a55;
+}
+
+.subtitle{
+  color:#c8c9b9;
+  font-size:13px;
+}
+
+/* REAL TREE */
+
+.tree-stage{
+  width:100%;
+  height:min(55vh,470px);
+  min-height:330px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:12px auto;
+  overflow:hidden;
+}
+
+.tree-photo{
+  height:100%;
+  width:100%;
+  object-fit:contain;
+  filter:brightness(.88) saturate(1.08);
+  mask-image:linear-gradient(to bottom,transparent 0%,black 5%,black 92%,transparent 100%);
+}
+
+.tree-name{
+  position:absolute;
+  top:52%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:82%;
+  color:#30d300;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(23px,6vw,37px);
+  font-weight:bold;
+  overflow-wrap:anywhere;
+  text-shadow:
+    0 0 5px white,
+    0 0 12px #ffdf83,
+    0 0 25px #ffbb38,
+    0 0 45px #ffae00;
+  animation:shine 2s infinite alternate;
+  z-index:3;
+  pointer-events:none;
+}
+
+@keyframes shine{
+  from{filter:brightness(.8)}
+  to{filter:brightness(1.5)}
+}
+
+.form{
+  width:100%;
+  max-width:360px;
+  margin:auto;
+}
+
+input{
+  width:100%;
+  height:55px;
+  border:1px solid #d6b96e88;
+  background:#ffffff0b;
+  border-radius:13px;
+  color:white;
+  text-align:center;
+  font-family:'Cairo',sans-serif;
+  font-size:16px;
+  outline:none;
+}
+
+input:focus{
+  border-color:#f4d58d;
+  box-shadow:0 0 20px #eac77833;
+}
+
+input::placeholder{color:#b9b9a7}
+
+button{
+  width:100%;
+  height:54px;
+  border:0;
+  border-radius:13px;
+  margin-top:13px;
+  background:linear-gradient(110deg,#a87c35,#f2d58b,#a87c35);
+  color:#172116;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px #e4c16b44;
+}
+
+/* GREETING */
+
+#cardScreen{display:none}
+
+.card{
+  border:1px solid #d7bb78;
+  border-radius:20px;
+  padding:10px;
+  background:linear-gradient(145deg,#1a412c,#091b12);
+  box-shadow:0 0 45px #d5b15b25;
+}
+
+.card-inner{
+  border:1px solid #d6b76b77;
+  padding:38px 15px;
+  border-radius:13px;
+}
+
+.card h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(34px,9vw,48px);
+  color:#f4d78e;
+  text-shadow:0 0 20px #e4bd64;
+}
+
+.card-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:37px;
+  color:white;
+  margin:20px 0;
+  overflow-wrap:anywhere;
+  text-shadow:0 0 15px #eac778;
+}
+
+.card p{
+  color:#d9d6c9;
+  font-size:14px;
+  line-height:2;
+}
+
+.card-year{
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px;
+  color:#eac779;
+  margin-top:20px;
+}
+
+.share{
+  background:#16864b;
+  color:white;
+}
+
+.back{
+  background:#263c30;
+  color:white;
+}
+
+/* SNOW */
+
+.snow{
+  position:fixed;
+  top:-20px;
+  color:white;
+  pointer-events:none;
+  z-index:10;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) translateX(40px);opacity:0}
+}
+
+@media(max-width:380px){
+  .tree-stage{height:350px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CHRISTMAS MAGIC</div>
+  <div class="year">2027</div>
+</header>
+
+<main>
+
+<section class="screen" id="home">
+
+  <div class="kicker">THE MAGIC OF CHRISTMAS</div>
+
+  <h1>Merry Christmas</h1>
+
+  <p class="subtitle">
+    A magical Christmas greeting made just for you
+  </p>
+
+  <div class="tree-stage">
+
+    <img
+      class="tree-photo"
+      src="https://www.publicdomainpictures.net/pictures/550000/velka/christmas-tree-in-snowfall-1700596217nf5.jpg"
+      alt="Realistic decorated Christmas tree"
+    >
+
+    <div class="tree-name" id="treeName">
+      YOUR NAME
+    </div>
+
+  </div>
+
+  <div class="form">
+
+    <input
+      id="nameInput"
+      type="text"
+      maxlength="30"
+      placeholder="اكتب اسمك هنا..."
+      autocomplete="name"
+    >
+
+    <button onclick="openCard()">
+      CHRISTMAS ✨
+    </button>
+
+  </div>
+
+</section>
+
+<section class="screen" id="cardScreen">
+
+  <div class="kicker">A SPECIAL WISH FOR YOU</div>
+
+  <div class="card">
+
+    <div class="card-inner">
+
+      <div style="font-size:55px">🎄</div>
+<div style="font-size:40px;color:red;">From TONY</div>
+      <h2>MERRY CHRISTMAS</h2>
+
+      <div class="card-name" id="finalName"></div>
+
+      <p>
+        May your Christmas be filled with
+        <br>
+        love, joy and beautiful moments.
+        <br>
+        Wishing you a magical year!
+      </p>
+
+      <div class="card-year">2027</div>
+
+      <div style="font-size:35px;margin-top:20px">
+        ☃️ 🎁 ❄️
+      </div>
+
+    </div>
+
+  </div>
+
+  <button class="share" onclick="shareCard()">
+    SHARE ON WHATSAPP
+  </button>
+
+  <button class="back" onclick="goBack()">
+    BACK TO HOME
+  </button>
+
+</section>
+
+</main>
+
+<script>
+
+// SNOW
+function createSnow(){
+  const s=document.createElement("span");
+  s.className="snow";
+  s.textContent=Math.random()>.5?"❄":"✧";
+  s.style.left=Math.random()*100+"vw";
+  s.style.fontSize=8+Math.random()*15+"px";
+  s.style.animationDuration=5+Math.random()*8+"s";
+
+  document.body.appendChild(s);
+
+  setTimeout(()=>s.remove(),14000);
+}
+
+setInterval(createSnow,180);
+
+// NAME
+const input=document.getElementById("nameInput");
+
+input.addEventListener("input",()=>{
+  document.getElementById("treeName").textContent=
+  input.value.trim()||"YOUR NAME";
+});
+
+// OPEN CARD
+let visitorName="";
+
+function openCard(){
+
+  visitorName=input.value.trim();
+
+  if(!visitorName){
+    alert("اكتب اسمك الأول ❤️");
+    input.focus();
+    return;
+  }
+
+  document.getElementById("finalName").textContent=visitorName;
+
+  document.getElementById("home").style.display="none";
+  document.getElementById("cardScreen").style.display="block";
+
+  window.scrollTo(0,0);
+}
+
+// BACK
+function goBack(){
+  document.getElementById("cardScreen").style.display="none";
+  document.getElementById("home").style.display="block";
+}
+
+// SHARE
+async function shareCard(){
+
+  const message=
+  "🎄 MERRY CHRISTMAS 2027 🎄\n"+
+  visitorName+"\n"+
+  "Wishing you love and happiness! ✨\n\n"+
+  "Create your own greeting:\n"+
+  window.location.href;
+
+  if(navigator.share){
+    try{
+      await navigator.share({
+        title:"Christmas Magic 2027",
+        text:message,
+        url:window.location.href
+      });
+    }catch(e){}
+  }else{
+    window.open(
+      "https://wa.me/?text="+encodeURIComponent(message),
+      "_blank"
+    );
+  }
+}
+
+input.addEventListener("keydown",e=>{
+  if(e.key==="Enter")openCard();
+});
+
+</script>
+
+</body>
+</html>
